@@ -6,6 +6,7 @@
     position: relative;
     margin-bottom: 30px;
 }
+.header{ overflow: hidden; }
 .header-con{
     position: absolute;
     display: flex;
@@ -14,17 +15,35 @@
     gap: 1.5vw;
     bottom: 10%;
     left: 6vw;
-    width: 800px;
+    right: 6vw;
+    max-width: 800px;
+    padding: 0 1rem;
     animation: fadeIn 3s;
 }
 .header-con h2{
     font-weight: 500;
     color: aliceblue;
-    font-size: max(4.5vw,22px);
+    font-size: clamp(22px,4.5vw,48px);
+    overflow-wrap: break-word;
 }
 .header-con p{
     color: white;
     font-size: 1vw;
+    overflow-wrap: break-word;
+}
+
+/* adjust header layout between large tablet and small desktop widths */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .header-con{
+        left: 4vw;
+        right: 4vw;
+        max-width: 720px;
+        bottom: 12%;
+    }
+    .header-con h2{
+        font-size: clamp(20px,3.6vw,42px);
+        line-height: 1.1;
+    }
 }
 .header-con button{
     border: none;
@@ -44,24 +63,69 @@
 @media screen and (min-width: 750px) {
     .header-con{
         max-width: 65%;
-    }
-    .header-con p{
-        display: none;
+        left: 6vw;
     }
     .header-con button{
         padding: 2vw 4vw;
     }
 }
+/* hide paragraph on narrower screens */
+@media (max-width: 750px) {
+    .header-con p{
+        display: none;
+    }
+}
+/* intermediate step for tablets and slightly smaller desktops */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .header-con{
+        left: 5vw;
+        right: 5vw;
+        width: auto;
+        max-width: 700px;
+        bottom: 12%;
+    }
+    .header-con h2{
+        font-size: clamp(22px,4.5vw,38px);
+        line-height: 1.1;
+    }
+    .header-con p{
+        font-size: 2.5vw;
+    }
+}
+
+/* fix alignment for 900-1024px range */
+@media (min-width: 900px) and (max-width: 1024px) {
+    .header{
+        height: 88vh;
+    }
+    .header-con{
+        bottom: 18%;
+        left: 6vw;
+        right: 6vw;
+        max-width: 680px;
+    }
+    .header-con h2{
+        font-size: clamp(22px,3.8vw,36px);
+        line-height: 1.1;
+    }
+}
 /* responsive adjustments for smaller screens */
 @media (max-width: 1024px) {
     .header{
-        height: 80vh;
+        /* give more vertical space at and below 1024px */
+        height: 86vh;
     }
     .header-con{
         left: 4vw;
         width: 70%;
+        bottom: 14%;
+    }
+    .header-con h2{
+        font-size: clamp(20px,4.2vw,40px);
+        line-height: 1.05;
     }
 }
+
 @media (max-width: 768px) {
     .header{
         height: 60vh;
@@ -77,14 +141,33 @@
         font-size: 2.5vw;
     }
 }
-@media (max-width: 480px) {
+
+@media (min-width:750px) and (max-width:768px) {
+    .header{
+        height: 72vh;
+    }
+    .header-con{
+        left: 4vw;
+        right: 4vw;
+        max-width: 680px;
+        bottom: 8%;
+    }
+    .header-con h2{
+        font-size: clamp(20px,4vw,38px);
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 520px) {
     .header{
         height: 50vh;
     }
     .header-con{
         bottom: 5%;
-        left: 2vw;
+        left: 50%;
+        transform: translateX(-50%);
         width: 90%;
+        text-align: center;
     }
     .header-con h2{
         font-size: 8vw;
@@ -94,6 +177,14 @@
     }
     .header-con button{
         padding: 3vw 5vw;
+        font-size: 4vw;
+    }
+}
+@media (max-width: 320px) {
+    .header-con h2{
+        font-size: 10vw;
+    }
+    .header-con p{
         font-size: 4vw;
     }
 }

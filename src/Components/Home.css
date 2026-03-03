@@ -6,6 +6,7 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
 }
 .navbar-menu{
   display: flex;
@@ -13,6 +14,77 @@
   gap: 20px;
   color: #49557e;
   font-size: 18px;
+}
+.nav-toggle{
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    /* float right when visible */
+    margin-left: auto;
+}
+
+.mobile-menu{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.97);
+    z-index: 1000;
+    padding: 1rem 0;
+}
+.mobile-menu-left{
+    left: 1.5rem;
+    top: calc(100% + 8px);
+    width: auto;
+    min-width: 160px;
+    max-width: calc(100% - 3rem);
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    padding: 0.5rem 0;
+}
+.mobile-menu-left ul{
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+.mobile-menu-left ul li a,
+.mobile-menu-left ul li button{
+    color: #49557e;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    padding: 6px 0;
+    text-decoration: none;
+}
+.mobile-actions{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 0.5rem 0;
+}
+.mobile-actions .navbar-right{
+    gap: 15px;
+}
+.mobile-signin{
+    width: 80%;
+    max-width: 200px;
+}.navbar-menu.open{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    padding: 1rem 0;
 }
 
 .navbar-menu a{
@@ -77,8 +149,17 @@ ul .active{
    #logo{
     width: 120px;
    }
-  }
-  @media only screen and (max-width: 1200px) {
+  }  @media only screen and (max-width: 800px) {
+    .navbar-menu{
+        gap: 15px;
+    }
+    #logo{
+        width: 110px;
+    }
+    .navbar-right img{
+        width: 18px;
+    }
+  }  @media only screen and (max-width: 1200px) {
     .navbar-right img{
        width:18px;
     }
@@ -99,7 +180,8 @@ ul .active{
     gap: 10px;
    }
   }
-  @media only screen and (max-width: 900px) {
+  /* collapse start around typical tablet width */
+  @media only screen and (max-width: 770px) {
     .navbar-menu{
         display: none;
     }
@@ -107,29 +189,71 @@ ul .active{
         margin: 0 auto;
         gap: 15px;
     }
-  }
-  @media only screen and (max-width: 700px) {
+  }  /* small toggle for mobile */
+  @media only screen and (max-width: 428px) {
+    .nav-toggle{
+        display: block;
+    }
     .navbar-menu{
-        display: none;
+        display: none !important;
     }
-    .navbar-right{
-        margin: 0 auto;
-        gap: 10px;
+    .navbar-menu.open{
+        display: none !important;
     }
   }
-  /* small screens: make navbar elements stack or use hamburger later */
-  @media only screen and (max-width: 480px) {
-    .navbar{
-        flex-wrap: wrap;
-        padding: 10px 3%;
+  /* hide icons and sign-in below 410px */
+  @media only screen and (max-width: 410px) {
+    /* hide the right-side controls in the main bar only */
+    .navbar > .navbar-right,
+    /* hide only the sign-in button in the bar, not the toggle */
+    .navbar > button:not(.nav-toggle) {
+        display: none !important;
     }
-    .navbar-right{
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        margin-top: 10px;
+    /* ensure toggle remains visible */
+    .nav-toggle {
+        display: block !important;
+    }
+  }  
+  @media only screen and (max-width: 360px) and (max-height: 480px) {
+    /* very narrow devices around 481x367 */
+    .navbar{
+        padding: 8px 2%;
     }
     #logo{
-        margin: 0 auto;
+        width: 120px;
     }
+    .navbar-right img{
+        width: 16px;
+    }
+    .navbar button{
+        padding: 6px 15px;
+        width: 100%;
+        max-width: 180px;
+    }
+  }
+/* smaller toggle sizes for very narrow widths */
+@media only screen and (max-width: 360px) {
+  .nav-toggle{ 
+    font-size: 1.4rem;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    min-width: 1.8rem;
+  }
+}
+@media only screen and (max-width: 347px) {
+  .nav-toggle{ 
+    font-size: 1.1rem;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    min-width: 1.5rem;
+  }
+}
+/* hide toggle under 288px */
+@media only screen and (max-width: 288px) {
+  .nav-toggle{ 
+    display: none !important;
+  }
+}
  
