@@ -1,0 +1,43 @@
+body{
+    background-color: tomato;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ .container{
+    width: 50vw;
+    height: 60vh;
+    background-color: rgb(253, 254, 255);
+    box-shadow: 4px 2px 5px rgb(0, 0, 0) ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+ }
+ .container h3{
+  
+ }
+ .container label{
+   
+    margin-right: 330px;
+    margin-bottom: 5px;
+    font-weight: 600;
+     
+ }
+ .container input{
+    width: 400px;
+    margin-bottom: 30px;
+ }
+ button{
+    width: 70px;
+    text-align: center;
+    justify-content: center;
+ }
+ .container{
+    background-color: rgb(252, 152, 152);
+     }
+input:focus{
+   outline: none;
+   
+}
