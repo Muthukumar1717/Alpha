@@ -1,35 +1,29 @@
 .navbar{
-    padding: 20px 0;
+    padding: 20px 5%;
     display: flex;
-    
+    justify-content: space-between;
     align-items: center;
-    width: 80%;
-    margin-left: 100px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 .navbar-menu{
-  display: flex; 
-  list-style: none; 
+  display: flex;
+  list-style: none;
   gap: 20px;
-  color:#49557e;
+  color: #49557e;
   font-size: 18px;
 }
 
-.navbar ul{
-   margin-left: 400px;
-}
 .navbar-menu a{
-    padding:0px 0px;
-    margin-left: 20px;
     cursor: pointer;
     font-size: 18px;
     text-decoration: none;
-    color:#49557e
-    }
+    color: #49557e;
+}
 
 .navbar .logo{
     width: 150px;
-    margin-left:100px;
-    position: absolute;
 }
 ul .active{
     padding-bottom: 2px;
@@ -71,12 +65,8 @@ ul .active{
 
 @media only screen and (max-width: 1400px) {
     .navbar-right img{
-       width:20px
+       width:20px;
     }
-    .navbar ul{
-        margin-left: 280px;
-        
-     }
     .navbar a{
         font-size: 18px;
     }
@@ -90,15 +80,10 @@ ul .active{
   }
   @media only screen and (max-width: 1200px) {
     .navbar-right img{
-       width:18px
+       width:18px;
     }
-    .navbar ul{
-        margin-left: 180px;
-        
-     }
     .navbar a{
         font-size: 15px;
-        margin-top: 10px;
     }
     .navbar button{
         font-size:12px;
@@ -107,33 +92,44 @@ ul .active{
    #logo{
     width: 95px;
    }
-   .navbar{
-    margin-left: 20px;
-   }
    .navbar-right{
     gap: 15px;
    }
    .navbar-menu{
-    gap: 0px;
+    gap: 10px;
    }
   }
   @media only screen and (max-width: 900px) {
-    .navbar ul{
+    .navbar-menu{
         display: none;
     }
     .navbar-right{
-        margin-left: 400px;
+        margin: 0 auto;
         gap: 15px;
-       }
+    }
   }
   @media only screen and (max-width: 700px) {
-   
-    .navbar ul{
+    .navbar-menu{
         display: none;
     }
     .navbar-right{
-        margin-left: 220px;
+        margin: 0 auto;
         gap: 10px;
-       }
+    }
   }
+  /* small screens: make navbar elements stack or use hamburger later */
+  @media only screen and (max-width: 480px) {
+    .navbar{
+        flex-wrap: wrap;
+        padding: 10px 3%;
+    }
+    .navbar-right{
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    #logo{
+        margin: 0 auto;
+    }
  
