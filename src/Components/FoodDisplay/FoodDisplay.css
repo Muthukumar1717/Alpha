@@ -1,5 +1,5 @@
 .food-display{
-    margin: 30px 100px;
+    margin: 30px 5%;
 }
 .food-display h2{
     font-size: max(2vw,24px);
@@ -11,4 +11,24 @@
     margin-top: 30px;
     gap: 30px;
     row-gap: 50px;
+}
+@media (max-width:768px) {
+    .food-display{
+        margin: 20px 3%;
+    }
+    .food-display h2{
+        font-size: 5vw;
+    }
+    .food-display-list{
+        gap: 20px;
+        row-gap: 30px;
+    }
+}
+@media (max-width:480px) {
+    .food-display{
+        margin: 15px 2%;
+    }
+    .food-display h2{
+        font-size: 6vw;
+    }
 }

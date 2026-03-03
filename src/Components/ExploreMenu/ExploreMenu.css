@@ -1,5 +1,5 @@
 .ExploreMenu{
-    margin: 0 100px;
+    margin: 0 5%;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -8,7 +8,6 @@
 .ExploreMenu h1{
     color: #262626;
     font-weight: 500;
-
 }
 .ExploreMenu-text{
     max-width: 60%;
@@ -38,7 +37,6 @@
     font-size:max(1.7vw,16px);
     color: #808080;
     margin-top: 10px;
-   
 }
 hr{
     margin: 10px 0px;
@@ -54,5 +52,28 @@ hr{
     .ExploreMenu-text{
         max-width: 100%;
         font-size: 14px;
+    }
+}
+/* smaller breakpoints */
+@media (max-width:768px) {
+    .ExploreMenu{
+        margin: 0 3%;
+    }
+    .menuList{
+        gap: 15px;
+    }
+    .explore-menu-list p{
+        font-size: 14px;
+    }
+}
+@media (max-width:480px) {
+    .ExploreMenu{
+        margin: 0 2%;
+    }
+    .explore-menu-list img{
+        width: 12vw;
+    }
+    .explore-menu-list p{
+        font-size: 12px;
     }
 }

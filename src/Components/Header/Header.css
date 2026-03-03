@@ -1,26 +1,21 @@
 .header{
-    
     height: 100vh;
-    margin: 50px auto; 
+    margin: 50px auto;
     background: url('/header_img.png') no-repeat;
-    background-size:cover;
+    background-size: cover;
     position: relative;
     margin-bottom: 30px;
-    
-
-    
 }
 .header-con{
     position: absolute;
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
     gap: 1.5vw;
     bottom: 10%;
-    left:6vw;
+    left: 6vw;
     width: 800px;
     animation: fadeIn 3s;
-    
 }
 .header-con h2{
     font-weight: 500;
@@ -30,25 +25,23 @@
 .header-con p{
     color: white;
     font-size: 1vw;
-    
 }
 .header-con button{
     border: none;
     color: #747474;
     font-weight: 500;
-    padding: 1vw 2,3vw;
+    padding: 1vw 2.3vw;
     background-color: white;
-    font-size:max(1vw,13px);
+    font-size: max(1vw,13px);
     border-radius: 50px;
 }
-@media screen and(min-width:1050px){
-   
+/* breakpoints for larger viewports */
+@media screen and (min-width: 1050px) {
     .header-con{
         max-width: 45%;
     }
 }
-@media screen and(min-width:750px){
-   
+@media screen and (min-width: 750px) {
     .header-con{
         max-width: 65%;
     }
@@ -56,12 +49,51 @@
         display: none;
     }
     .header-con button{
-        padding:2vw 4vw ;
+        padding: 2vw 4vw;
     }
 }
-@media screen and (min-width:600px) {
+/* responsive adjustments for smaller screens */
+@media (max-width: 1024px) {
     .header{
-        margin: 20px 100px;
-        
+        height: 80vh;
+    }
+    .header-con{
+        left: 4vw;
+        width: 70%;
+    }
+}
+@media (max-width: 768px) {
+    .header{
+        height: 60vh;
+    }
+    .header-con{
+        left: 3vw;
+        width: 85%;
+    }
+    .header-con h2{
+        font-size: 6vw;
+    }
+    .header-con p{
+        font-size: 2.5vw;
+    }
+}
+@media (max-width: 480px) {
+    .header{
+        height: 50vh;
+    }
+    .header-con{
+        bottom: 5%;
+        left: 2vw;
+        width: 90%;
+    }
+    .header-con h2{
+        font-size: 8vw;
+    }
+    .header-con p{
+        font-size: 3vw;
+    }
+    .header-con button{
+        padding: 3vw 5vw;
+        font-size: 4vw;
     }
 }
